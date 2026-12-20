@@ -60,8 +60,7 @@ jobs:
         run: |
           cd "$PROJ"
           make
-          ffmpeg -v error -y -i assets/music/menu.mp3 -t 3 -af "afade=t=out:st=2.3:d=0.7" -ac 1 -ar 22050 -acodec pcm_s16le banner.wav
-          bannertool makebanner -i assets/banner.png -a banner.wav -o banner.bnr
+          bannertool makebanner -i assets/banner.png -a assets/banner.wav -o banner.bnr
           bannertool makesmdh -s "Occie's Nextbots" -l "Run from the nextbots!" -p "CrazyCameraCatGamez" -i assets/icon.png -o icon.icn
           makerom -f cia -o OcciesNextbots.cia -elf OcciesNextbots.elf -rsf cia.rsf -icon icon.icn -banner banner.bnr -exefslogo -target t
           mkdir -p "$GITHUB_WORKSPACE/out"
